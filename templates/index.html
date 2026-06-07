@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brankas Arsip Digital — Secure Vault</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="page-login" class="page active">
+  <div class="login-shell">
+    <div class="login-logo">
+      <div class="icon-vault">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1>Brankas Arsip Digital</h1>
+      <p>SECURE IDEA-128 CRYPTOSYSTEM</p>
+    </div>
+
+    <div class="login-card" id="form-login-section">
+      <div class="login-label">Masuk ke Akun Anda</div>
+
+      <div class="field">
+        <label>Alamat Email</label>
+        <div class="input-wrap">
+          <input type="email" id="login-email" placeholder="nama@email.com" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-error" id="err-login-email"></div>
+      </div>
+
+      <div class="field">
+        <label>Kata Sandi</label>
+        <div class="input-wrap">
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="off">
+          <button class="toggle-pass" id="toggle-login-pass" type="button" title="Tampilkan/Sembunyikan">Lihat</button>
+        </div>
+        <div class="field-error" id="err-login-pass"></div>
+      </div>
+
+      <div class="field-error" id="err-login-main" style="margin-bottom:12px;font-size:0.8rem;text-align:center;"></div>
+
+      <button class="btn btn-primary" id="btn-login">Masuk ke Sistem</button>
+
+      <div class="auth-switch">
+        Belum punya akun? <span class="link-text" id="to-register">Daftar sekarang</span>
+      </div>
+    </div>
+
+    <div class="login-card" id="form-register-section" style="display: none;">
+      <div class="login-label">Pendaftaran Akun Baru</div>
+
+      <div class="field">
+        <label>Alamat Email</label>
+        <div class="input-wrap">
+          <input type="email" id="reg-email" placeholder="Masukkan email aktif" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-error" id="err-reg-email"></div>
+      </div>
+
+      <div class="field">
+        <label>Kata Sandi Baru</label>
+        <div class="input-wrap">
+          <input type="password" id="reg-pass" placeholder="Buat kata sandi (min. 6 karakter)" autocomplete="off">
+          <button class="toggle-pass" id="toggle-reg-pass" type="button" title="Tampilkan/Sembunyikan">Lihat</button>
+        </div>
+        <div class="field-error" id="err-reg-pass"></div>
+      </div>
+
+      <div class="field-error" id="err-reg-main" style="margin-bottom:12px;font-size:0.8rem;text-align:center;"></div>
+
+      <button class="btn btn-primary" id="btn-register">Buat Akun</button>
+
+      <div class="auth-switch">
+        Sudah punya akun? <span class="link-text" id="to-login">Masuk di sini</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="page-dashboard" class="page">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Brankas Arsip</div>
+        <div class="brand-sub">Secure File Environment</div>
+      </div>
+    </div>
+
+    <div class="topbar-status">
+      <div class="status-dot"></div>
+      Server Online
+    </div>
+
+    <div class="topbar-user">
+      <div class="user-info">
+        <div class="user-name" id="topbar-uname">Pengguna</div>
+        <div class="user-role">Terotorisasi</div>
+      </div>
+      <div class="avatar" id="topbar-avatar">U</div>
+    </div>
+  </header>
+
+  <div class="dashboard-main">
+
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Menu Utama</div>
+        <div class="nav-item active" data-section="overview">Ringkasan</div>
+        <div class="nav-item" data-section="encrypt">
+          Enkripsi Berkas <span class="nav-badge">TXT</span>
+        </div>
+        <div class="nav-item" data-section="decrypt">
+          Dekripsi Berkas <span class="nav-badge">HEX</span>
+        </div>
+        <div class="nav-item" data-section="log">Log Aktivitas</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Info Algoritma</div>
+        <div class="algo-quick-info">
+          <div>Blok: <strong>64-bit</strong></div>
+          <div>Kunci: <strong>128-bit</strong></div>
+          <div>Mode: <strong>Simetris</strong></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="session-info">
+          <div>ID Sesi: <span id="session-token">--</span></div>
+        </div>
+        <button class="btn btn-danger" id="btn-logout">Akhiri Sesi (Logout)</button>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <section class="content-section active" id="section-overview">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Ringkasan Sistem</div>
+            <div class="section-sub">Status operasional enkripsi dan dekripsi berkas saat ini.</div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card primary">
+            <div class="stat-label">Total Enkripsi</div>
+            <div class="stat-value" id="stat-enc">0</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-label">Total Dekripsi</div>
+            <div class="stat-value" id="stat-dec">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Algoritma Aktif</div>
+            <div class="stat-value text-normal">IDEA</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-panel-title">Spesifikasi Teknis IDEA</div>
+          <div class="algo-specs">
+            <div class="spec-item"><span class="spec-key">Tipe Cipher</span><span class="spec-val">Block Cipher Simetris</span></div>
+            <div class="spec-item"><span class="spec-key">Ukuran Blok</span><span class="spec-val">64-bit (8 byte)</span></div>
+            <div class="spec-item"><span class="spec-key">Panjang Kunci</span><span class="spec-val">128-bit (16 karakter)</span></div>
+            <div class="spec-item"><span class="spec-key">Jumlah Putaran</span><span class="spec-val">8 Rounds + 1 Output</span></div>
+            <div class="spec-item"><span class="spec-key">Format Output</span><span class="spec-val">Hexadecimal String</span></div>
+            <div class="spec-item"><span class="spec-key">Format Input</span><span class="spec-val">Plain Text (.txt)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="section-encrypt">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Enkripsi Berkas</div>
+            <div class="section-sub">Amankan dokumen teks (.txt) menjadi format heksadesimal.</div>
+          </div>
+        </div>
+
+        <div class="help-text">
+          Unggah berkas <strong>.txt</strong> dan masukkan kunci rahasia tepat 16 karakter. Kunci yang hilang tidak dapat dipulihkan.
+        </div>
+
+        <div class="crypto-grid">
+          <div class="crypto-card">
+            <div class="crypto-card-header">Input Data</div>
+            <div class="crypto-card-body">
+              <div class="upload-zone" id="enc-drop">
+                <input type="file" id="enc-file" accept=".txt">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">Klik atau seret berkas .txt ke sini</div>
+                <div class="upload-filename" id="enc-filename"></div>
+              </div>
+              <div class="field-error" id="err-enc-file"></div>
+
+              <div class="key-field">
+                <label>Kunci Rahasia 128-bit <span class="key-badge">16 Karakter</span></label>
+                <div class="key-input-wrap">
+                  <input type="text" id="enc-key" placeholder="Contoh: KunciRahasia2026" maxlength="16" autocomplete="off" spellcheck="false">
+                  <span class="key-counter" id="enc-key-count">0/16</span>
+                </div>
+                <div class="field-error" id="err-enc-key"></div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn-primary" id="btn-encrypt">Enkripsi Berkas</button>
+                <button class="btn btn-ghost" id="btn-enc-reset">Reset</button>
+              </div>
+
+              <div class="processing-row" id="enc-processing">
+                <div class="spinner"></div>
+                <span id="enc-proc-text">Mengeksekusi algoritma...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="crypto-card-header">Hasil Enkripsi</div>
+            <div class="crypto-card-body flex-col">
+              <div id="enc-result-empty" class="empty-state">Hasil ciphertext akan muncul di sini.</div>
+              
+              <div class="result-box" id="enc-result-box">
+                <div class="result-label">Ciphertext (Hexadecimal) <span id="enc-result-size"></span></div>
+                <div class="result-content highlight-blue" id="enc-result-hex"></div>
+              </div>
+
+              <div class="download-area" id="enc-download-area">
+                <button class="btn btn-primary btn-full" id="btn-enc-download">Unduh Ciphertext (.txt)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="section-decrypt">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Dekripsi Berkas</div>
+            <div class="section-sub">Pulihkan ciphertext heksadesimal kembali ke teks asli.</div>
+          </div>
+        </div>
+
+        <div class="help-text">
+          Unggah berkas ciphertext hasil enkripsi sebelumnya. Masukkan kunci 128-bit yang <strong>sama persis</strong>.
+        </div>
+
+        <div class="crypto-grid">
+          <div class="crypto-card">
+            <div class="crypto-card-header">Input Data</div>
+            <div class="crypto-card-body">
+              <div class="upload-zone" id="dec-drop">
+                <input type="file" id="dec-file" accept=".txt">
+                <div class="upload-icon">🔐</div>
+                <div class="upload-text">Klik atau seret berkas ciphertext ke sini</div>
+                <div class="upload-filename" id="dec-filename"></div>
+              </div>
+              <div class="field-error" id="err-dec-file"></div>
+
+              <div class="key-field">
+                <label>Kunci Rahasia 128-bit <span class="key-badge">16 Karakter</span></label>
+                <div class="key-input-wrap">
+                  <input type="text" id="dec-key" placeholder="Masukkan kunci saat enkripsi" maxlength="16" autocomplete="off" spellcheck="false">
+                  <span class="key-counter" id="dec-key-count">0/16</span>
+                </div>
+                <div class="field-error" id="err-dec-key"></div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn-primary" id="btn-decrypt">Dekripsi Berkas</button>
+                <button class="btn btn-ghost" id="btn-dec-reset">Reset</button>
+              </div>
+
+              <div class="processing-row" id="dec-processing">
+                <div class="spinner"></div>
+                <span id="dec-proc-text">Menghitung invers subkunci...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="crypto-card-header">Hasil Dekripsi</div>
+            <div class="crypto-card-body flex-col">
+              <div id="dec-result-empty" class="empty-state">Teks asli akan muncul di sini.</div>
+              
+              <div class="result-box" id="dec-result-box">
+                <div class="result-label">Plaintext Asli <span id="dec-result-size"></span></div>
+                <div class="result-content highlight-green" id="dec-result-plain"></div>
+              </div>
+
+              <div class="download-area" id="dec-download-area">
+                <button class="btn btn-primary btn-full" id="btn-dec-download">Unduh Plaintext (.txt)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="section-log">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Log Aktivitas</div>
+            <div class="section-sub">Riwayat operasional sistem kriptografi.</div>
+          </div>
+          <button class="btn btn-ghost" id="btn-clear-log">Bersihkan Log</button>
+        </div>
+
+        <div class="crypto-card">
+          <div class="log-list" id="full-log">
+            <div class="empty-state" id="log-empty">Belum ada riwayat operasi.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-logout">
+  <div class="modal-box">
+    <div class="modal-title">Konfirmasi Logout</div>
+    <div class="modal-body">Sesi Anda akan diakhiri dan jejak kunci rahasia dalam memori akan diamankan (dihapus). Lanjutkan?</div>
+    <div class="action-row justify-end">
+      <button class="btn btn-ghost" id="modal-cancel">Batal</button>
+      <button class="btn btn-danger" id="modal-confirm">Ya, Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
